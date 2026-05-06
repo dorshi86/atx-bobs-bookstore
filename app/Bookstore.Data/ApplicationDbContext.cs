@@ -50,7 +50,8 @@ namespace Bookstore.Data
             modelBuilder.Entity<ShoppingCartItem>().HasKey(x => new { x.Id, x.ShoppingCartId });
             modelBuilder.Entity<ShoppingCartItem>().Property(x => x.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
 
-            Database.SetInitializer(new BookstoreDbInitializer());
+            // Database.SetInitializer is not supported on .NET Core / .NET 5+.
+            // Seeding is now handled via BookstoreDbInitializer.Seed(context) called at application startup.
         }
     }
 }
